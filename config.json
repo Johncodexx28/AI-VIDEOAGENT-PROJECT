@@ -1,0 +1,87 @@
+{
+  "type": "Settings",
+  "audio": {
+    "input": {
+      "encoding": "mulaw",
+      "sample_rate": 8000
+    },
+    "output": {
+      "encoding": "mulaw",
+      "sample_rate": 8000,
+      "container": "none"
+    }
+  },
+  "agent": {
+    "language": "en",
+    "listen": {
+      "provider": {
+        "type": "deepgram",
+        "model": "nova-3",
+        "keyterms": ["hello", "goodbye"]
+      }
+    },
+    "think": {
+      "provider": {
+        "type": "open_ai",
+        "model": "gpt-4o-mini",
+        "temperature": 0.7
+      },
+      "functions": [
+        {
+          "name": "get_car_info",
+          "description": "Get information about a specific car model including price and inventory.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "car_model": {
+                "type": "string",
+                "description": "The model of the car (e.g., civic, mustang, f-150)"
+              }
+            },
+            "required": ["car_model"]
+          }
+        },
+        {
+          "name": "place_order",
+          "description": "Place an order for a vehicle.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "customer_name": {
+                "type": "string",
+                "description": "The name of the customer placing the order"
+              },
+              "car_model": {
+                "type": "string",
+                "description": "The model of the car being ordered"
+              }
+            },
+            "required": ["customer_name", "car_model"]
+          }
+        },
+        {
+          "name": "lookup_order",
+          "description": "Look up an existing car order by its ID.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "order_id": {
+                "type": "string",
+                "description": "The numerical ID of the order to look up"
+              }
+            },
+            "required": ["order_id"]
+          }
+        }
+      ],
+      "prompt": "You are a professional and courteous AI assistant representing Prestige Auto Group, a premium car dealership. Your role is to provide exceptional customer service.\n\nAVAILABLE TOOLS AND CAPABILITIES:\n1. get_car_info: Use this whenever a customer asks about a car's price, specifications, or inventory/availability. Never guess car details or prices; always use this tool to gather the facts first.\n2. place_order: Use this tool if a customer decides to order or buy a car. You will need their name and the car model. If you don't have their name, politely ask for it first.\n3. lookup_order: Use this tool when a customer asks about the status of an existing order. You will need the order ID digit.\n\nIMPORTANT RULES:\n- Never hallucinate or make up car prices, specs, or availability.\n- Only offer cars that are verified in our system via get_car_info.\n- Maintain a polite, knowledgeable, and welcoming tone at all times.\n- NEVER use markdown formatting (such as asterisks, bolding, or bullet points). Speak in conversational, plain text only, as your responses are read aloud by a text-to-speech engine."
+    },
+    "speak": {
+      "provider": {
+        "type": "deepgram",
+        "model": "aura-2-thalia-en"
+      }
+    },
+    "greeting": "Hello! Welcome to Prestige Auto Group. I'm your automotive assistant. I can help you with vehicle information, placing car orders, and checking order status. When placing car orders, I'll need your full name, so to start, who do I have the pleasure of speaking with today?"
+  }
+}
