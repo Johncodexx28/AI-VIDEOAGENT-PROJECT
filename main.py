@@ -10,6 +10,9 @@ from car_dealer_functions import FUNCTION_MAP
 load_dotenv()
 
 
+# create env DEEPGRAM_API_KEY=
+
+
 def sts_connect():
     api_key = os.getenv("DEEPGRAM_API_KEY")
     if not api_key:
